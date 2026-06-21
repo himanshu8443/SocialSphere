@@ -2,7 +2,11 @@
   "name": "test",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
+    "heroku-postbuild": "npm run build:server",
     "build:server": "cd server && rimraf dist && npx tsc && prisma generate",
     "start:server": "node server/dist/index.js",
     "predev:server": "cd server && rimraf dist && tsc",
